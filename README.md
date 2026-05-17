@@ -1,4 +1,4 @@
-№ Установка
+# Установка
 **пакеты**
 `sudo pacman -S niri waybar rofi kitty dunst wlogout swaybg swaylock swayidle grim slurp wl-clipboard cliphist brightnessctl playerctl polkit-gnome xdg-desktop-portal xdg-desktop-portal-gnome`
 
