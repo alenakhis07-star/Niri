@@ -1,0 +1,122 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "spacing": 4,
+    "modules-left": [
+        "group/power",
+        "custom/idle",
+        "niri/workspaces",
+        "tray"
+    ],
+    "modules-center": ["clock"],
+    "modules-right": [
+        "keyboard-state",
+        "power-profiles-daemon",
+        "bluetooth",
+        "network",
+        "battery",
+        "pulseaudio"
+    ],
+    "group/power": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 400,
+            "children-class": "drawer-child",
+            "transition-left-to-right": true
+        },
+        "modules": [
+            "custom/power",
+            "custom/lock",
+            "custom/logout"
+        ]
+    },
+    "custom/power": {
+        "format": "⏻",
+        "tooltip": "Power menu",
+        "on-click": "wlogout"
+    },
+    "custom/lock": {
+        "format": "󰍁",
+        "tooltip": "Lock",
+        "on-click": "swaylock -f"
+    },
+    "custom/logout": {
+        "format": "󰗼",
+        "tooltip": "Exit niri",
+        "on-click": "niri msg action quit"
+    },
+    "custom/idle": {
+        "format": "󱫗",
+        "return-type": "json",
+        "escape": true,
+        "exec-on-event": true,
+        "interval": 30,
+        "exec": "$HOME/.config/niri/scripts/idle.sh status",
+        "on-click": "$HOME/.config/niri/scripts/idle.sh toggle",
+        "on-click-right": "swaylock -f"
+    },
+    "niri/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "format": "{icon}",
+        "format-icons": {
+            "active": "󰮯",
+            "default": "󰊠"
+        },
+        "on-click": "activate"
+    },
+    "tray": {
+        "icon-size": 18,
+        "spacing": 8
+    },
+    "keyboard-state": {
+        "numlock": false,
+        "capslock": false,
+        "format": "{layout}",
+        "format-us": "en",
+        "format-ru": "ru"
+    },
+    "bluetooth": {
+        "format": "󰂯",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂱",
+        "on-click": "blueman-manager"
+    },
+    "network": {
+        "format-wifi": "󰖩 {essid}",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰖪",
+        "tooltip": false,
+        "on-click": "nm-connection-editor"
+    },
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟",
+        "format-icons": ["󰕿", "󰖀", "󰕾"],
+        "on-click": "pavucontrol"
+    },
+    "clock": {
+        "format": "{:%H:%M}",
+        "format-alt": "{:%d.%m.%Y}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt>{calendar}</tt>"
+    },
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "{profile}",
+        "format-icons": {
+            "performance": "󰓅",
+            "balanced": "󰖡",
+            "power-saver": "󰌪"
+        }
+    }
+}

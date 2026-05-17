@@ -1,0 +1,66 @@
+configuration {
+    modi: "drun,run";
+    show-icons: true;
+    display-drun: "Open ";
+    display-run: "Run ";
+    drun-display-format: "{icon} {name}";
+    scroll-method: 1;
+}
+
+@import "~/.config/colors/colors.rasi"
+
+* {
+    font: "JetBrainsMono Nerd Font 14";
+}
+
+#window {
+    background-color: @background;
+    border: 3px;
+    border-color: @pink;
+    border-radius: 6px;
+    padding: 12px;
+    width: 560px;
+}
+
+#inputbar {
+    children: [prompt, textbox-prompt-colon, entry];
+    padding: 10px;
+    border: 2px solid @pink;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+#prompt, #entry, #textbox-prompt-colon {
+    text-color: @foreground;
+}
+
+#textbox-prompt-colon {
+    str: ">";
+    margin-right: 6px;
+}
+
+#listview {
+    lines: 6;
+    spacing: 2px;
+}
+
+#element {
+    border-radius: 6px;
+    padding: 4px;
+}
+
+#element.normal.normal,
+#element.alternate.normal {
+    background-color: @background;
+    text-color: @foreground;
+}
+
+#element.selected.normal {
+    background-color: #73496f;
+    text-color: @foreground;
+}
+
+#scrollbar {
+    width: 4px;
+    handle-color: @pink;
+}

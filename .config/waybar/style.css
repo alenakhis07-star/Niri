@@ -1,0 +1,77 @@
+@import "../colors/colors.css";
+
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 13px;
+    font-weight: bold;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: @background;
+    color: @foreground;
+}
+
+#workspaces button {
+    color: @foreground;
+    padding: 0 8px;
+}
+
+#workspaces button.active {
+    color: @pink;
+    border-bottom: 2px solid @pink;
+}
+
+#workspaces button:hover {
+    color: @pink;
+}
+
+#custom-idle.notactive {
+    color: @green;
+}
+
+#custom-idle,
+#custom-power,
+#custom-lock,
+#custom-logout,
+#keyboard-state,
+#tray,
+#bluetooth,
+#network,
+#battery,
+#pulseaudio,
+#clock,
+#power-profiles-daemon {
+    padding: 0 10px;
+    margin: 0 1px;
+}
+
+#custom-power:hover,
+#custom-lock:hover,
+#custom-logout:hover,
+#bluetooth:hover,
+#network:hover,
+#battery:hover,
+#pulseaudio:hover,
+#clock:hover {
+    background-color: alpha(@select, 0.6);
+}
+
+#keyboard-state { color: @pink; }
+#bluetooth { color: @yellow; }
+#network { color: @green; }
+#battery { color: @purple_light; }
+#pulseaudio { color: @orange; }
+#clock { color: @blue; }
+#power-profiles-daemon { color: @purple; }
+
+#battery.critical:not(.charging) {
+    color: @red;
+    animation: blink 1s linear infinite alternate;
+}
+
+@keyframes blink {
+    to { color: @background; background-color: @red; }
+}

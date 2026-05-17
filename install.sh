@@ -5,7 +5,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TARGET="${HOME}/.config"
 
-for dir in niri waybar rofi kitty dunst wlogout colors; do
+for dir in niri waybar rofi kitty dunst wlogout colors fish; do
     src="${ROOT}/.config/${dir}"
     dst="${TARGET}/${dir}"
     [[ -d "$src" ]] || continue
